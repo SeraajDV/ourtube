@@ -1,116 +1,57 @@
 # OurTube
 
-OurTube is a Next.js web app that helps users search YouTube videos and generate MP3 download links quickly.
+Search YouTube videos and generate MP3 download links, with local download history.
 
-It provides a streamlined flow:
+**Live demo:** https://ourtube-downloader.vercel.app
 
-1. Search videos
-2. Pick a result
-3. Generate an MP3 link
-4. Keep local download history and analytics
+## Overview
 
-## Highlights
+OurTube is a Next.js app with a simple flow: search for a video, pick a result, generate an MP3 link, and review your history. Search and link generation use a third-party RapidAPI service. No media is hosted by the app.
 
-- Fast video search experience
-- One-click MP3 preparation flow
-- Voice-enabled search input (browser-supported)
-- Local download history with re-download actions
-- Basic history analytics (daily activity, top channels, totals)
-- Responsive UI built with reusable components
+## Features
 
-## Tech Stack
+- Video search, with optional voice input where the browser supports it.
+- MP3 link preparation for a chosen result.
+- Download history stored in browser localStorage, with re-download actions.
+- History analytics: daily activity, top channels and totals.
+- Light and dark themes, responsive UI.
 
-- Next.js 16 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS 4
-- shadcn/ui + Radix UI primitives
-- Sonner for notifications
-- RapidAPI backend integration for search and MP3 link generation
+Use it in line with YouTube's terms and local copyright law.
 
-## Project Structure
+## Tech stack
 
-```text
-app/
-	actions/search.ts         # Server action for search requests
-	api/download/route.ts     # API route that prepares MP3 download links
-	search/page.tsx           # Search results page
-	download/page.tsx         # Download preparation and action page
-	downloads/page.tsx        # Saved download history list
-	history/page.tsx          # Download analytics view
-components/
-	layout/                   # Navbar, search bar, branding
-	search/                   # Search results and download controls
-	ui/                       # Reusable UI building blocks
-lib/
-	download-history.ts       # LocalStorage history state + helpers
-```
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4, shadcn/ui and Radix UI, sonner
+- react-speech-recognition
+- RapidAPI (`yt-search-and-download-mp3`)
 
-## Prerequisites
+## Getting started
 
-- Node.js 20+
-- pnpm 9+
-- A RapidAPI key for `yt-search-and-download-mp3.p.rapidapi.com`
+Requires Node.js 20+ and pnpm.
 
-## Getting Started
-
-1. Install dependencies:
-
-```bash
+```sh
 pnpm install
-```
-
-2. Create `.env.local` and add your API key:
-
-```env
-RAPIDAPI_KEY=your_rapidapi_key_here
-```
-
-3. Run the development server:
-
-```bash
 pnpm dev
 ```
 
-4. Open http://localhost:3000
+Environment variable (name only), set in `.env.local`:
 
-## Available Scripts
+- `RAPIDAPI_KEY`: RapidAPI key for the search and download service
 
-- `pnpm dev` - Start local development server
-- `pnpm build` - Create production build
-- `pnpm start` - Run production server
-- `pnpm lint` - Run ESLint
+Other commands:
 
-## Key Routes
-
-- `/` - Landing page
-- `/search?query=...` - Search results
-- `/download?...` - MP3 preparation flow
-- `/downloads` - Saved downloads
-- `/history` - History analytics
-- `/api/download` - Server endpoint for MP3 link generation
-
-## Environment Variables
-
-| Variable       | Required | Description                                      |
-| -------------- | -------- | ------------------------------------------------ |
-| `RAPIDAPI_KEY` | Yes      | API key used by search and download integrations |
-
-## Notes
-
-- Download history is stored in browser localStorage and does not sync across devices.
-- This project does not host media files; it generates links via a third-party API.
-- Make sure your use complies with YouTube terms and local copyright laws.
-
-## Deployment
-
-You can deploy this project on any Node-compatible platform.
-
-Typical production flow:
-
-```bash
-pnpm install --frozen-lockfile
+```sh
+pnpm lint
 pnpm build
 pnpm start
 ```
 
-Set `RAPIDAPI_KEY` in your deployment environment before running the app.
+## Project structure
+
+- `app/`: pages (`search`, `download`, `downloads`, `history`), `actions/search.ts`, `api/download/route.ts`
+- `components/`: layout, search and theme components
+- `hooks/`, `lib/`: local storage hooks and download history helpers
+
+## Deployment
+
+Deployed on Vercel. Set `RAPIDAPI_KEY` in the project environment variables.
